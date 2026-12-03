@@ -1,0 +1,52 @@
+{
+  "language": "JavaScript",
+  "project_shape": "frontend",
+  "source_extensions": [
+    ".js"
+  ],
+  "runtime": "Node.js 22 + modern browser",
+  "build_command": "npm run build",
+  "testing": "deferred",
+  "workflow_checks": [
+    {
+      "workflow_id": "threshold",
+      "command": "npm run check -- threshold"
+    },
+    {
+      "workflow_id": "signed",
+      "command": "npm run check -- signed"
+    },
+    {
+      "workflow_id": "rounded",
+      "command": "npm run check -- rounded"
+    },
+    {
+      "workflow_id": "normal",
+      "command": "npm run check -- normal"
+    },
+    {
+      "workflow_id": "direction",
+      "command": "npm run check -- direction"
+    },
+    {
+      "workflow_id": "light",
+      "command": "npm run check -- light"
+    },
+    {
+      "workflow_id": "flat",
+      "command": "npm run check -- flat"
+    },
+    {
+      "workflow_id": "full",
+      "command": "npm run check -- full"
+    },
+    {
+      "workflow_id": "export",
+      "command": "npm run check -- export"
+    },
+    {
+      "workflow_id": "holes",
+      "command": "npm run check -- holes"
+    }
+  ]
+}

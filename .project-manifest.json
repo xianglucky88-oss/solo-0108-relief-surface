@@ -1,0 +1,535 @@
+{
+  "name": "起棱工坊",
+  "project_shape": "frontend",
+  "modules": [
+    {
+      "id": "alpha",
+      "paths": [
+        "domain/alpha.js"
+      ],
+      "responsibility": "提供 alpha 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/project.js"
+      ]
+    },
+    {
+      "id": "baking",
+      "paths": [
+        "domain/baking.js"
+      ],
+      "responsibility": "提供 makeHeight、makeNormals 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/project.js"
+      ]
+    },
+    {
+      "id": "demo",
+      "paths": [
+        "domain/demo.js"
+      ],
+      "responsibility": "提供 demo 所定义的领域计算或数据。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "distance-1d",
+      "paths": [
+        "domain/distance-1d.js"
+      ],
+      "responsibility": "提供 squaredLine 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/distance.js"
+      ]
+    },
+    {
+      "id": "distance",
+      "paths": [
+        "domain/distance.js"
+      ],
+      "responsibility": "提供 distances 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/signed.js"
+      ]
+    },
+    {
+      "id": "gradient",
+      "paths": [
+        "domain/gradient.js"
+      ],
+      "responsibility": "提供 gradient 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/normals.js"
+      ]
+    },
+    {
+      "id": "height",
+      "paths": [
+        "domain/height.js"
+      ],
+      "responsibility": "提供 height 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/project.js"
+      ]
+    },
+    {
+      "id": "light",
+      "paths": [
+        "domain/light.js"
+      ],
+      "responsibility": "提供 vector、lighting 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/preview.js"
+      ]
+    },
+    {
+      "id": "mask",
+      "paths": [
+        "domain/mask.js"
+      ],
+      "responsibility": "提供 mask 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/project.js"
+      ]
+    },
+    {
+      "id": "motif",
+      "paths": [
+        "domain/motif.js"
+      ],
+      "responsibility": "提供 motif 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/demo.js"
+      ]
+    },
+    {
+      "id": "normals",
+      "paths": [
+        "domain/normals.js"
+      ],
+      "responsibility": "提供 normals 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/project.js"
+      ]
+    },
+    {
+      "id": "padding",
+      "paths": [
+        "domain/padding.js"
+      ],
+      "responsibility": "提供 padded 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/signed.js"
+      ]
+    },
+    {
+      "id": "parabola",
+      "paths": [
+        "domain/parabola.js"
+      ],
+      "responsibility": "提供 intersection、envelope 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/distance-1d.js"
+      ]
+    },
+    {
+      "id": "preview",
+      "paths": [
+        "domain/preview.js"
+      ],
+      "responsibility": "提供 preview 所定义的领域计算或数据。",
+      "consumers": [
+        "ui/panels.js"
+      ]
+    },
+    {
+      "id": "probe",
+      "paths": [
+        "domain/probe.js"
+      ],
+      "responsibility": "提供 probe 所定义的领域计算或数据。",
+      "consumers": [
+        "ui/readback.js"
+      ]
+    },
+    {
+      "id": "profile",
+      "paths": [
+        "domain/profile.js"
+      ],
+      "responsibility": "提供 profile 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/height.js"
+      ]
+    },
+    {
+      "id": "project",
+      "paths": [
+        "domain/project.js"
+      ],
+      "responsibility": "提供 bake 所定义的领域计算或数据。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "raster",
+      "paths": [
+        "domain/raster.js"
+      ],
+      "responsibility": "提供 rgba、gray 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/baking.js",
+        "domain/demo.js",
+        "domain/preview.js"
+      ]
+    },
+    {
+      "id": "report",
+      "paths": [
+        "domain/report.js"
+      ],
+      "responsibility": "提供 report 所定义的领域计算或数据。",
+      "consumers": [
+        "ui/report-file.js"
+      ]
+    },
+    {
+      "id": "settings",
+      "paths": [
+        "domain/settings.js"
+      ],
+      "responsibility": "提供 preferences 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/project.js"
+      ]
+    },
+    {
+      "id": "signed",
+      "paths": [
+        "domain/signed.js"
+      ],
+      "responsibility": "提供 signed 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/project.js"
+      ]
+    },
+    {
+      "id": "vectors",
+      "paths": [
+        "domain/vectors.js"
+      ],
+      "responsibility": "提供 normal、dot 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/light.js",
+        "domain/normals.js"
+      ]
+    },
+    {
+      "id": "main",
+      "paths": [
+        "main.js"
+      ],
+      "responsibility": "接收页面交互并串接当前项目状态与领域工作流。",
+      "consumers": []
+    },
+    {
+      "id": "ui-elements",
+      "paths": [
+        "ui/elements.js"
+      ],
+      "responsibility": "提供 element、definitionList 所定义的页面交互或文件交付。",
+      "consumers": [
+        "ui/readback.js"
+      ]
+    },
+    {
+      "id": "ui-notice",
+      "paths": [
+        "ui/notice.js"
+      ],
+      "responsibility": "提供 show、handle 所定义的页面交互或文件交付。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "ui-numbers",
+      "paths": [
+        "ui/numbers.js"
+      ],
+      "responsibility": "提供 bounded 所定义的页面交互或文件交付。",
+      "consumers": [
+        "ui/parameters.js"
+      ]
+    },
+    {
+      "id": "ui-panels",
+      "paths": [
+        "ui/panels.js"
+      ],
+      "responsibility": "提供 updateMaps、updateLight 所定义的页面交互或文件交付。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "ui-parameters",
+      "paths": [
+        "ui/parameters.js"
+      ],
+      "responsibility": "提供 parameters 所定义的页面交互或文件交付。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "ui-pointer",
+      "paths": [
+        "ui/pointer.js"
+      ],
+      "responsibility": "提供 pixel 所定义的页面交互或文件交付。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "ui-raster-io",
+      "paths": [
+        "ui/raster-io.js"
+      ],
+      "responsibility": "提供 openImage、paint、saveImage 所定义的页面交互或文件交付。",
+      "consumers": [
+        "main.js",
+        "ui/panels.js"
+      ]
+    },
+    {
+      "id": "ui-readback",
+      "paths": [
+        "ui/readback.js"
+      ],
+      "responsibility": "提供 showProbe 所定义的页面交互或文件交付。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "ui-report-file",
+      "paths": [
+        "ui/report-file.js"
+      ],
+      "responsibility": "提供 saveReport 所定义的页面交互或文件交付。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "ui-save",
+      "paths": [
+        "ui/save.js"
+      ],
+      "responsibility": "提供 save、saveJson 所定义的页面交互或文件交付。",
+      "consumers": [
+        "ui/raster-io.js",
+        "ui/report-file.js"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "threshold",
+      "name": "透明轮廓分离",
+      "entry": "main.js",
+      "module_ids": [
+        "project",
+        "mask",
+        "alpha"
+      ],
+      "steps": [
+        "将像素透明度与阈值比较，并把覆盖状况交给烘焙。",
+        "刚好达到阈值的像素纳入轮廓。"
+      ],
+      "success": "刚好达到阈值的像素纳入轮廓。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- threshold"
+    },
+    {
+      "id": "signed",
+      "name": "轮廓距离",
+      "entry": "main.js",
+      "module_ids": [
+        "distance",
+        "signed",
+        "padding",
+        "mask"
+      ],
+      "steps": [
+        "求内外的欧氏距离，以有符号值区分轮廓两侧。",
+        "邻接内外像素读出相反符号，斜距遵守欧氏距离。"
+      ],
+      "success": "邻接内外像素读出相反符号，斜距遵守欧氏距离。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- signed"
+    },
+    {
+      "id": "rounded",
+      "name": "倒角剖面切换",
+      "entry": "main.js",
+      "module_ids": [
+        "project",
+        "height",
+        "profile",
+        "signed"
+      ],
+      "steps": [
+        "在轮廓距离上应用选定曲线，然后缩放成实际厚度。",
+        "相同位置采用不同剖面时可以读到不同深度。"
+      ],
+      "success": "相同位置采用不同剖面时可以读到不同深度。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- rounded"
+    },
+    {
+      "id": "normal",
+      "name": "坡面法线",
+      "entry": "main.js",
+      "module_ids": [
+        "project",
+        "gradient",
+        "normals",
+        "vectors"
+      ],
+      "steps": [
+        "用高场横纵梯度求切线空间方向并归一。",
+        "左右坡反向，法线长度接近一。"
+      ],
+      "success": "左右坡反向，法线长度接近一。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- normal"
+    },
+    {
+      "id": "direction",
+      "name": "垂直方向校验",
+      "entry": "main.js",
+      "module_ids": [
+        "gradient",
+        "normals",
+        "vectors",
+        "probe"
+      ],
+      "steps": [
+        "读取相对两侧的法线并检查贴图切线约定。",
+        "上下边界的 Y 相反且法线朝上。"
+      ],
+      "success": "上下边界的 Y 相反且法线朝上。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- direction"
+    },
+    {
+      "id": "light",
+      "name": "斜光校样",
+      "entry": "main.js",
+      "module_ids": [
+        "preview",
+        "light",
+        "normals",
+        "raster"
+      ],
+      "steps": [
+        "用方位与高度角得到光方向，再读已烘焙法线调制预览。",
+        "切换来光方向时坡面明暗变化。"
+      ],
+      "success": "切换来光方向时坡面明暗变化。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- light"
+    },
+    {
+      "id": "flat",
+      "name": "全透明输入",
+      "entry": "main.js",
+      "module_ids": [
+        "project",
+        "mask",
+        "normals",
+        "report"
+      ],
+      "steps": [
+        "将全透明图转换成无覆盖结果，再尝试读取贴图和统计。",
+        "厚度保持零，空白法线向上。"
+      ],
+      "success": "厚度保持零，空白法线向上。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- flat"
+    },
+    {
+      "id": "full",
+      "name": "全实心边界",
+      "entry": "main.js",
+      "module_ids": [
+        "project",
+        "padding",
+        "distance",
+        "signed",
+        "height"
+      ],
+      "steps": [
+        "给实心图补外边界，再传播距离并求厚度。",
+        "最外侧存在边缘过渡，中心抵达最大厚度。"
+      ],
+      "success": "最外侧存在边缘过渡，中心抵达最大厚度。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- full"
+    },
+    {
+      "id": "export",
+      "name": "贴图数据核对",
+      "entry": "main.js",
+      "module_ids": [
+        "project",
+        "normals",
+        "report",
+        "baking"
+      ],
+      "steps": [
+        "用同一烘焙结果生成法线贴图和可读覆盖统计。",
+        "尺寸、覆盖和空白法线编码一致。"
+      ],
+      "success": "尺寸、覆盖和空白法线编码一致。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- export"
+    },
+    {
+      "id": "holes",
+      "name": "内部空洞",
+      "entry": "main.js",
+      "module_ids": [
+        "demo",
+        "mask",
+        "project",
+        "probe"
+      ],
+      "steps": [
+        "将原型轮廓中的孔洞按透明度进入距离场，再查看内外位置。",
+        "孔洞留空且相邻实心部分进入材质。"
+      ],
+      "success": "孔洞留空且相邻实心部分进入材质。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- holes"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "透明轮廓分离",
+      "轮廓距离",
+      "倒角剖面切换",
+      "坡面法线",
+      "垂直方向校验",
+      "斜光校样",
+      "全透明输入",
+      "全实心边界",
+      "贴图数据核对",
+      "内部空洞"
+    ]
+  }
+}
