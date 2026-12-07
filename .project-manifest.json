@@ -334,6 +334,91 @@
         "ui/raster-io.js",
         "ui/report-file.js"
       ]
+    },
+    {
+      "id": "grind-grid",
+      "paths": [
+        "domain/grind-grid.js"
+      ],
+      "responsibility": "提供 nearestLevel、grid 所定义的非负级量化与离散格台。",
+      "consumers": [
+        "domain/grind-order.js",
+        "domain/grind-session.js",
+        "domain/grind-planner.js",
+        "domain/grind-signoff.js",
+        "ui/grind-panel.js",
+        "tools/grind-check.js"
+      ]
+    },
+    {
+      "id": "grind-order",
+      "paths": [
+        "domain/grind-order.js"
+      ],
+      "responsibility": "提供 order 所定义的足迹、摆向、落点、磨量与动作限工单校验。",
+      "consumers": [
+        "domain/grind-session.js",
+        "domain/grind-planner.js",
+        "ui/grind-panel.js",
+        "tools/grind-check.js"
+      ]
+    },
+    {
+      "id": "grind-session",
+      "paths": [
+        "domain/grind-session.js"
+      ],
+      "responsibility": "提供 session、tap、drop、snapshot、reopen 所定义的同一套拍落规则与可回放状态。",
+      "consumers": [
+        "domain/grind-planner.js",
+        "domain/grind-signoff.js",
+        "ui/grind-panel.js",
+        "tools/grind-check.js"
+      ]
+    },
+    {
+      "id": "grind-signoff",
+      "paths": [
+        "domain/grind-signoff.js"
+      ],
+      "responsibility": "提供 signoff 所定义的厚度区间与指定纹向签件裁决。",
+      "consumers": [
+        "domain/grind-planner.js",
+        "ui/grind-panel.js",
+        "tools/grind-check.js"
+      ]
+    },
+    {
+      "id": "grind-planner",
+      "paths": [
+        "domain/grind-planner.js"
+      ],
+      "responsibility": "提供 plan 所定义的先最少去料再最少落数的试磨规划。",
+      "consumers": [
+        "ui/grind-panel.js",
+        "tools/grind-check.js"
+      ]
+    },
+    {
+      "id": "grind-light",
+      "paths": [
+        "domain/grind-light.js"
+      ],
+      "responsibility": "提供 lamp、mainAxis、multiplier、shade、lightField、heightDraft 所定义的两档方向斜光与高度稿。",
+      "consumers": [
+        "ui/grind-panel.js",
+        "tools/grind-check.js"
+      ]
+    },
+    {
+      "id": "ui-grind-panel",
+      "paths": [
+        "ui/grind-panel.js"
+      ],
+      "responsibility": "提供 mountGrind 所定义的砂垫试磨浏览器面板。",
+      "consumers": [
+        "main.js"
+      ]
     }
   ],
   "workflows": [
@@ -352,7 +437,7 @@
       ],
       "success": "刚好达到阈值的像素纳入轮廓。",
       "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
-      "verification": "npm run check -- threshold"
+      "verification": "node tools/workflow.js threshold"
     },
     {
       "id": "signed",
@@ -370,7 +455,7 @@
       ],
       "success": "邻接内外像素读出相反符号，斜距遵守欧氏距离。",
       "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
-      "verification": "npm run check -- signed"
+      "verification": "node tools/workflow.js signed"
     },
     {
       "id": "rounded",
@@ -388,7 +473,7 @@
       ],
       "success": "相同位置采用不同剖面时可以读到不同深度。",
       "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
-      "verification": "npm run check -- rounded"
+      "verification": "node tools/workflow.js rounded"
     },
     {
       "id": "normal",
@@ -406,7 +491,7 @@
       ],
       "success": "左右坡反向，法线长度接近一。",
       "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
-      "verification": "npm run check -- normal"
+      "verification": "node tools/workflow.js normal"
     },
     {
       "id": "direction",
@@ -424,7 +509,7 @@
       ],
       "success": "上下边界的 Y 相反且法线朝上。",
       "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
-      "verification": "npm run check -- direction"
+      "verification": "node tools/workflow.js direction"
     },
     {
       "id": "light",
@@ -442,7 +527,7 @@
       ],
       "success": "切换来光方向时坡面明暗变化。",
       "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
-      "verification": "npm run check -- light"
+      "verification": "node tools/workflow.js light"
     },
     {
       "id": "flat",
@@ -460,7 +545,7 @@
       ],
       "success": "厚度保持零，空白法线向上。",
       "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
-      "verification": "npm run check -- flat"
+      "verification": "node tools/workflow.js flat"
     },
     {
       "id": "full",
@@ -479,7 +564,7 @@
       ],
       "success": "最外侧存在边缘过渡，中心抵达最大厚度。",
       "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
-      "verification": "npm run check -- full"
+      "verification": "node tools/workflow.js full"
     },
     {
       "id": "export",
@@ -497,7 +582,7 @@
       ],
       "success": "尺寸、覆盖和空白法线编码一致。",
       "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
-      "verification": "npm run check -- export"
+      "verification": "node tools/workflow.js export"
     },
     {
       "id": "holes",
@@ -515,7 +600,156 @@
       ],
       "success": "孔洞留空且相邻实心部分进入材质。",
       "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
-      "verification": "npm run check -- holes"
+      "verification": "node tools/workflow.js holes"
+    },
+    {
+      "id": "quantize",
+      "name": "非负级量化",
+      "entry": "main.js",
+      "module_ids": [
+        "grind-grid"
+      ],
+      "steps": [
+        "高度按物理步长取最近非负级，半级向上，保护与厚度纹向要求挂原格。",
+        "每拍只接触足迹最高层，触保护、已零高或磨量不够整层则整拍停。",
+        "接触格各去一级、耗一份并留下本次摆向磨纹；一落可多拍，磨量共用。",
+        "规划同时达厚度区间与指定纹向，依次最少去料、最少落数，不足交件保留上次成果。",
+        "斜光按实高、物理格距与原法线线性亮度，叠主向两档倍率，未磨倍率为 1。"
+      ],
+      "success": "半级点向上取整且不产生负级。",
+      "failure": "在规则校验中发现实际格态、余额、落数、磨纹或亮度与约定裁决出现偏差。",
+      "verification": "node tools/grind-check.js quantize"
+    },
+    {
+      "id": "topContact",
+      "name": "最高层接触与拍磨耗料",
+      "entry": "main.js",
+      "module_ids": [
+        "grind-session",
+        "grind-grid",
+        "grind-order"
+      ],
+      "steps": [
+        "高度按物理步长取最近非负级，半级向上，保护与厚度纹向要求挂原格。",
+        "每拍只接触足迹最高层，触保护、已零高或磨量不够整层则整拍停。",
+        "接触格各去一级、耗一份并留下本次摆向磨纹；一落可多拍，磨量共用。",
+        "规划同时达厚度区间与指定纹向，依次最少去料、最少落数，不足交件保留上次成果。",
+        "斜光按实高、物理格距与原法线线性亮度，叠主向两档倍率，未磨倍率为 1。"
+      ],
+      "success": "每拍只接触足迹最高层，接触格各去一级、各耗一份并留磨纹。",
+      "failure": "在规则校验中发现实际格态、余额、落数、磨纹或亮度与约定裁决出现偏差。",
+      "verification": "node tools/grind-check.js topContact"
+    },
+    {
+      "id": "protectedStopsWholeTap",
+      "name": "保护整拍停",
+      "entry": "main.js",
+      "module_ids": [
+        "grind-session"
+      ],
+      "steps": [
+        "高度按物理步长取最近非负级，半级向上，保护与厚度纹向要求挂原格。",
+        "每拍只接触足迹最高层，触保护、已零高或磨量不够整层则整拍停。",
+        "接触格各去一级、耗一份并留下本次摆向磨纹；一落可多拍，磨量共用。",
+        "规划同时达厚度区间与指定纹向，依次最少去料、最少落数，不足交件保留上次成果。",
+        "斜光按实高、物理格距与原法线线性亮度，叠主向两档倍率，未磨倍率为 1。"
+      ],
+      "success": "接触层含保护格时整拍停，不耗料不计数。",
+      "failure": "在规则校验中发现实际格态、余额、落数、磨纹或亮度与约定裁决出现偏差。",
+      "verification": "node tools/grind-check.js protectedStopsWholeTap"
+    },
+    {
+      "id": "oneDropManyTaps",
+      "name": "一落多拍磨量共用",
+      "entry": "main.js",
+      "module_ids": [
+        "grind-session"
+      ],
+      "steps": [
+        "高度按物理步长取最近非负级，半级向上，保护与厚度纹向要求挂原格。",
+        "每拍只接触足迹最高层，触保护、已零高或磨量不够整层则整拍停。",
+        "接触格各去一级、耗一份并留下本次摆向磨纹；一落可多拍，磨量共用。",
+        "规划同时达厚度区间与指定纹向，依次最少去料、最少落数，不足交件保留上次成果。",
+        "斜光按实高、物理格距与原法线线性亮度，叠主向两档倍率，未磨倍率为 1。"
+      ],
+      "success": "一次落下连续多拍共用同一余额并只计一个落数。",
+      "failure": "在规则校验中发现实际格态、余额、落数、磨纹或亮度与约定裁决出现偏差。",
+      "verification": "node tools/grind-check.js oneDropManyTaps"
+    },
+    {
+      "id": "reopenKeepsResults",
+      "name": "重开保留成果",
+      "entry": "main.js",
+      "module_ids": [
+        "grind-session"
+      ],
+      "steps": [
+        "高度按物理步长取最近非负级，半级向上，保护与厚度纹向要求挂原格。",
+        "每拍只接触足迹最高层，触保护、已零高或磨量不够整层则整拍停。",
+        "接触格各去一级、耗一份并留下本次摆向磨纹；一落可多拍，磨量共用。",
+        "规划同时达厚度区间与指定纹向，依次最少去料、最少落数，不足交件保留上次成果。",
+        "斜光按实高、物理格距与原法线线性亮度，叠主向两档倍率，未磨倍率为 1。"
+      ],
+      "success": "重开后磨纹、落数、余额与级态一致，受阻时保留上次成果。",
+      "failure": "在规则校验中发现实际格态、余额、落数、磨纹或亮度与约定裁决出现偏差。",
+      "verification": "node tools/grind-check.js reopenKeepsResults"
+    },
+    {
+      "id": "plannerOptimal",
+      "name": "最少去料最少落数规划",
+      "entry": "main.js",
+      "module_ids": [
+        "grind-planner",
+        "grind-signoff",
+        "grind-session"
+      ],
+      "steps": [
+        "高度按物理步长取最近非负级，半级向上，保护与厚度纹向要求挂原格。",
+        "每拍只接触足迹最高层，触保护、已零高或磨量不够整层则整拍停。",
+        "接触格各去一级、耗一份并留下本次摆向磨纹；一落可多拍，磨量共用。",
+        "规划同时达厚度区间与指定纹向，依次最少去料、最少落数，不足交件保留上次成果。",
+        "斜光按实高、物理格距与原法线线性亮度，叠主向两档倍率，未磨倍率为 1。"
+      ],
+      "success": "规划先最小化去料再最小化落数，无解时返回不足交件。",
+      "failure": "在规则校验中发现实际格态、余额、落数、磨纹或亮度与约定裁决出现偏差。",
+      "verification": "node tools/grind-check.js plannerOptimal"
+    },
+    {
+      "id": "lampAxisAndMultiplier",
+      "name": "主向与两档倍率",
+      "entry": "main.js",
+      "module_ids": [
+        "grind-light"
+      ],
+      "steps": [
+        "高度按物理步长取最近非负级，半级向上，保护与厚度纹向要求挂原格。",
+        "每拍只接触足迹最高层，触保护、已零高或磨量不够整层则整拍停。",
+        "接触格各去一级、耗一份并留下本次摆向磨纹；一落可多拍，磨量共用。",
+        "规划同时达厚度区间与指定纹向，依次最少去料、最少落数，不足交件保留上次成果。",
+        "斜光按实高、物理格距与原法线线性亮度，叠主向两档倍率，未磨倍率为 1。"
+      ],
+      "success": "主向平手取横，未磨倍率 1，同异向分别取两档倍率。",
+      "failure": "在规则校验中发现实际格态、余额、落数、磨纹或亮度与约定裁决出现偏差。",
+      "verification": "node tools/grind-check.js lampAxisAndMultiplier"
+    },
+    {
+      "id": "shadeAndDraft",
+      "name": "实高斜光与高度稿量程",
+      "entry": "main.js",
+      "module_ids": [
+        "grind-light",
+        "grind-session"
+      ],
+      "steps": [
+        "高度按物理步长取最近非负级，半级向上，保护与厚度纹向要求挂原格。",
+        "每拍只接触足迹最高层，触保护、已零高或磨量不够整层则整拍停。",
+        "接触格各去一级、耗一份并留下本次摆向磨纹；一落可多拍，磨量共用。",
+        "规划同时达厚度区间与指定纹向，依次最少去料、最少落数，不足交件保留上次成果。",
+        "斜光按实高、物理格距与原法线线性亮度，叠主向两档倍率，未磨倍率为 1。"
+      ],
+      "success": "斜光随实高与格距变化，重开换灯不换高度稿量程。",
+      "failure": "在规则校验中发现实际格态、余额、落数、磨纹或亮度与约定裁决出现偏差。",
+      "verification": "node tools/grind-check.js shadeAndDraft"
     }
   ],
   "complexity": {
@@ -529,7 +763,8 @@
       "全透明输入",
       "全实心边界",
       "贴图数据核对",
-      "内部空洞"
+      "内部空洞",
+      "可回放砂垫试磨"
     ]
   }
 }

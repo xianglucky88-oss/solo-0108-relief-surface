@@ -7,6 +7,7 @@ import {saveReport} from './ui/report-file.js';
 import {openImage,saveImage} from './ui/raster-io.js';
 import {pixel} from './ui/pointer.js';
 import {handle,show} from './ui/notice.js';
+import {mountGrind} from './ui/grind-panel.js';
 const $=id=>document.getElementById(id), form=$('profile'), notice=$('notice'), lit=$('light');
 let image=demo(), result;
 function light(){updateLight(lit,result,Number($('azimuth').value),Number($('elevation').value));}
@@ -17,4 +18,5 @@ $('open').onchange=handle(notice,async e=>apply(await openImage(e.target.files[0
 $('sample').onclick=handle(notice,()=>apply(demo()));$('azimuth').oninput=$('elevation').oninput=light;
 lit.onclick=e=>showProbe($('probe'),result,...pixel(e,lit));
 $('save-height').onclick=()=>saveImage($('depth'),'起棱工坊-高度.png');$('save-normal').onclick=()=>saveImage($('normal'),'起棱工坊-法线.png');$('save-report').onclick=()=>saveReport(result);
+mountGrind(document.getElementById('grind'));
 apply(image);

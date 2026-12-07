@@ -10,43 +10,99 @@
   "workflow_checks": [
     {
       "workflow_id": "threshold",
-      "command": "npm run check -- threshold"
+      "command": "node tools/workflow.js threshold"
     },
     {
       "workflow_id": "signed",
-      "command": "npm run check -- signed"
+      "command": "node tools/workflow.js signed"
     },
     {
       "workflow_id": "rounded",
-      "command": "npm run check -- rounded"
+      "command": "node tools/workflow.js rounded"
     },
     {
       "workflow_id": "normal",
-      "command": "npm run check -- normal"
+      "command": "node tools/workflow.js normal"
     },
     {
       "workflow_id": "direction",
-      "command": "npm run check -- direction"
+      "command": "node tools/workflow.js direction"
     },
     {
       "workflow_id": "light",
-      "command": "npm run check -- light"
+      "command": "node tools/workflow.js light"
     },
     {
       "workflow_id": "flat",
-      "command": "npm run check -- flat"
+      "command": "node tools/workflow.js flat"
     },
     {
       "workflow_id": "full",
-      "command": "npm run check -- full"
+      "command": "node tools/workflow.js full"
     },
     {
       "workflow_id": "export",
-      "command": "npm run check -- export"
+      "command": "node tools/workflow.js export"
     },
     {
       "workflow_id": "holes",
-      "command": "npm run check -- holes"
+      "command": "node tools/workflow.js holes"
+    },
+    {
+      "workflow_id": "quantize",
+      "command": "node tools/grind-check.js quantize"
+    },
+    {
+      "workflow_id": "originalCells",
+      "command": "node tools/grind-check.js originalCells"
+    },
+    {
+      "workflow_id": "topContact",
+      "command": "node tools/grind-check.js topContact"
+    },
+    {
+      "workflow_id": "protectedStopsWholeTap",
+      "command": "node tools/grind-check.js protectedStopsWholeTap"
+    },
+    {
+      "workflow_id": "zeroHeightStops",
+      "command": "node tools/grind-check.js zeroHeightStops"
+    },
+    {
+      "workflow_id": "allowanceStops",
+      "command": "node tools/grind-check.js allowanceStops"
+    },
+    {
+      "workflow_id": "oneDropManyTaps",
+      "command": "node tools/grind-check.js oneDropManyTaps"
+    },
+    {
+      "workflow_id": "reopenKeepsResults",
+      "command": "node tools/grind-check.js reopenKeepsResults"
+    },
+    {
+      "workflow_id": "actionLimit",
+      "command": "node tools/grind-check.js actionLimit"
+    },
+    {
+      "workflow_id": "signoff",
+      "command": "node tools/grind-check.js signoff"
+    },
+    {
+      "workflow_id": "plannerOptimal",
+      "command": "node tools/grind-check.js plannerOptimal"
+    },
+    {
+      "workflow_id": "plannerFewerDropsTieBreak",
+      "command": "node tools/grind-check.js plannerFewerDropsTieBreak"
+    },
+    {
+      "workflow_id": "lampAxisAndMultiplier",
+      "command": "node tools/grind-check.js lampAxisAndMultiplier"
+    },
+    {
+      "workflow_id": "shadeAndDraft",
+      "command": "node tools/grind-check.js shadeAndDraft"
     }
   ]
 }
