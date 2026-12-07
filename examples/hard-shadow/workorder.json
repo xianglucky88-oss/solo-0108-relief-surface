@@ -1,0 +1,64 @@
+{
+  "format": "qiling-shadow-workorder/1",
+  "id": "crest-7x7",
+  "description": "棱丘硬影反推示例：三灯照片（含未判格）+ 两个新灯复查 + 一个任意方位渲染灯。",
+  "grid": {
+    "rows": 7,
+    "cols": 7,
+    "dxMm": 3,
+    "dyMm": 3
+  },
+  "tiers": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "edgeMaxDiffMm": 2,
+  "alphaThreshold": 128,
+  "heightMaxMm": 4,
+  "cellPx": 28,
+  "outline": "outline.png",
+  "measurements": {
+    "3,3": 4,
+    "2,3": 3
+  },
+  "lights": [
+    {
+      "id": "L1-top",
+      "from": "top",
+      "riseMm": 0.5,
+      "photo": "photos/L1-top.png"
+    },
+    {
+      "id": "L2-left",
+      "from": "left",
+      "riseMm": 0.6,
+      "photo": "photos/L2-left.png"
+    },
+    {
+      "id": "L3-nw",
+      "from": "top-left",
+      "riseMm": 0.75,
+      "photo": "photos/L3-nw.png"
+    }
+  ],
+  "newLights": [
+    {
+      "id": "N1-bottom",
+      "from": "bottom",
+      "riseMm": 0.5
+    },
+    {
+      "id": "N2-se",
+      "from": "bottom-right",
+      "riseMm": 0.6
+    },
+    {
+      "id": "N3-free",
+      "azimuth": 205,
+      "elevation": 28
+    }
+  ]
+}

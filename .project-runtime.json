@@ -47,6 +47,10 @@
     {
       "workflow_id": "holes",
       "command": "npm run check -- holes"
+    },
+    {
+      "workflow_id": "shadow",
+      "command": "npm run check -- shadow"
     }
   ]
 }

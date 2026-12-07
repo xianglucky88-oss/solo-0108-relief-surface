@@ -153,6 +153,54 @@
       ]
     },
     {
+      "id": "shadow-contract",
+      "paths": [
+        "domain/shadow/contract.js"
+      ],
+      "responsibility": "硬影反推工单契约：来向/标注解析、定点尺度、轮廓与照片采样、工单归一与尺规校验。",
+      "consumers": [
+        "domain/shadow/solver.js",
+        "domain/shadow/geometry.js",
+        "domain/shadow/proof.js",
+        "tools/shadow.js",
+        "tools/shadow-check.js"
+      ]
+    },
+    {
+      "id": "shadow-geometry",
+      "paths": [
+        "domain/shadow/geometry.js"
+      ],
+      "responsibility": "沿行/列/对角格线的严格挡光模拟、物理格距法线、真实落影与斜光稿/稳定性图渲染。",
+      "consumers": [
+        "domain/shadow/solver.js",
+        "domain/shadow/proof.js",
+        "tools/shadow-check.js"
+      ]
+    },
+    {
+      "id": "shadow-solver",
+      "paths": [
+        "domain/shadow/solver.js"
+      ],
+      "responsibility": "全部观测联合的精确有限域约束求解：可行性、逐格合法极值与确定性、总高最小校样、新灯分类与冲突核诊断。",
+      "consumers": [
+        "domain/shadow/proof.js",
+        "tools/shadow-check.js"
+      ]
+    },
+    {
+      "id": "shadow-proof",
+      "paths": [
+        "domain/shadow/proof.js"
+      ],
+      "responsibility": "硬影反推编排：工单归一到求解、物理贴图与斜光稿产物、solution.json/probe.csv 报告。",
+      "consumers": [
+        "tools/shadow.js",
+        "tools/shadow-check.js"
+      ]
+    },
+    {
       "id": "profile",
       "paths": [
         "domain/profile.js"
@@ -516,6 +564,26 @@
       "success": "孔洞留空且相邻实心部分进入材质。",
       "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
       "verification": "npm run check -- holes"
+    },
+    {
+      "id": "shadow",
+      "name": "硬影反推工单",
+      "entry": "tools/shadow.js",
+      "module_ids": [
+        "shadow-contract",
+        "shadow-geometry",
+        "shadow-solver",
+        "shadow-proof"
+      ],
+      "steps": [
+        "读取工单的透明轮廓、横纵毫米格距、格心高度档、实测高与共边高差上限，以及逐灯行/列/对角来向、每步升高和格心亮/影/未判标注。",
+        "全部观测联合约束完整面；仅轮廓内柱顶沿来向严格高过光线才挡，未判实格仍可挡；逐格给合法极值与确定性，取总高最小合法面作校样。",
+        "按物理格距重算法线与真实落影，输出高度/法线贴图与斜光稿，并在新灯下分类 stableLit/stableShadow/mixed。",
+        "无解时报冲突尺规或观测核，写 conflict.json 并停烘（退出码 2）。"
+      ],
+      "success": "暴力 oracle 核对的极值/最小总高/新灯分类全部一致，示例工单产出全套校样与稳定性图，冲突工单正确停烘。",
+      "failure": "在流程校验中发现求解极值、校样总高、标签裁决或冲突分类与独立枚举/约定出现偏差。",
+      "verification": "npm run check -- shadow"
     }
   ],
   "complexity": {
@@ -529,7 +597,11 @@
       "全透明输入",
       "全实心边界",
       "贴图数据核对",
-      "内部空洞"
+      "内部空洞",
+      "硬影反推约束求解",
+      "物理格距法线与真实落影",
+      "合法面极值探针与新灯稳定性复查",
+      "尺规/观测冲突诊断停烘"
     ]
   }
 }

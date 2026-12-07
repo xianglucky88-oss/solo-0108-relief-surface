@@ -9,6 +9,9 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "check": "node tools/workflow.js"
+    "check": "node tools/workflow.js",
+    "check:shadow": "node tools/shadow-check.js",
+    "shadow": "node tools/shadow.js",
+    "example:shadow": "node tools/shadow.js examples/hard-shadow/workorder.json"
   }
 }

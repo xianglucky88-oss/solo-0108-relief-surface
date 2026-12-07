@@ -5,6 +5,7 @@ import {rgba} from '../domain/raster.js';
 import {preview} from '../domain/preview.js';
 import {probe} from '../domain/probe.js';
 import {report} from '../domain/report.js';
+import {shadowCheck} from './shadow-check.js';
 const settings={threshold:128,width:4,depth:3,shape:'soft'};
 const square=(solid=true)=>{const image=rgba(11,11);if(solid)for(let y=2;y<9;y++)for(let x=2;x<9;x++)image.data[(y*11+x)*4+3]=255;return image;};
 const base=bake(square(),settings);
@@ -19,6 +20,7 @@ const checks={
   full(){const image=square();for(let i=3;i<image.data.length;i+=4)image.data[i]=255;const full=bake(image,settings);assert.equal(probe(full,0,0).distance,0.5);assert.equal(probe(full,5,5).height,3);},
   export(){const data=report(base);assert.deepEqual(data.dimensions,[11,11]);assert.equal(data.coverage,49);assert.deepEqual(Array.from(base.normalMap.data.subarray(0,4)),[128,128,255,255]);},
   holes(){const image=demo(), result=bake(image,settings);assert.equal(probe(result,100,100).inside,false);assert.equal(probe(result,100,60).inside,true);assert.ok(report(result).coverage>1000);},
+  shadow(){shadowCheck();},
 };
 
 const ids=process.argv.length>2?process.argv.slice(2):Object.keys(checks);
