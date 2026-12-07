@@ -9,6 +9,8 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "check": "node tools/workflow.js"
+    "check": "node tools/workflow.js",
+    "check:tiles": "node tools/tile-check.js",
+    "smoke:dom": "node tools/dom-smoke.js"
   }
 }
