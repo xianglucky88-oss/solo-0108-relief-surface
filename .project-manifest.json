@@ -23,6 +23,28 @@
       ]
     },
     {
+      "id": "compare",
+      "paths": [
+        "domain/compare.js"
+      ],
+      "responsibility": "提供 prepare、evaluate、compare 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/quantize.js",
+        "ui/delivery.js"
+      ]
+    },
+    {
+      "id": "deliver",
+      "paths": [
+        "domain/deliver.js"
+      ],
+      "responsibility": "提供 FORMAT、encode、decode 所定义的领域计算或数据。",
+      "consumers": [
+        "main.js",
+        "ui/delivery.js"
+      ]
+    },
+    {
       "id": "demo",
       "paths": [
         "domain/demo.js"
@@ -133,12 +155,23 @@
       ]
     },
     {
+      "id": "physical",
+      "paths": [
+        "domain/physical.js"
+      ],
+      "responsibility": "提供 physicalNormals 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/compare.js"
+      ]
+    },
+    {
       "id": "preview",
       "paths": [
         "domain/preview.js"
       ],
       "responsibility": "提供 preview 所定义的领域计算或数据。",
       "consumers": [
+        "ui/delivery.js",
         "ui/panels.js"
       ]
     },
@@ -168,6 +201,16 @@
         "domain/project.js"
       ],
       "responsibility": "提供 bake 所定义的领域计算或数据。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "quantize",
+      "paths": [
+        "domain/quantize.js"
+      ],
+      "responsibility": "提供 quantize 所定义的领域计算或数据。",
       "consumers": [
         "main.js"
       ]
@@ -219,10 +262,21 @@
       "paths": [
         "domain/vectors.js"
       ],
-      "responsibility": "提供 normal、dot 所定义的领域计算或数据。",
+      "responsibility": "提供 normal、dot、angle 所定义的领域计算或数据。",
       "consumers": [
+        "domain/compare.js",
         "domain/light.js",
         "domain/normals.js"
+      ]
+    },
+    {
+      "id": "workorder",
+      "paths": [
+        "domain/workorder.js"
+      ],
+      "responsibility": "提供 workorder 所定义的领域计算或数据。",
+      "consumers": [
+        "ui/workorder-form.js"
       ]
     },
     {
@@ -234,12 +288,23 @@
       "consumers": []
     },
     {
+      "id": "ui-delivery",
+      "paths": [
+        "ui/delivery.js"
+      ],
+      "responsibility": "提供 openParcel、showDelivery、showMismatch、paintDecoded 所定义的页面交互或文件交付。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
       "id": "ui-elements",
       "paths": [
         "ui/elements.js"
       ],
       "responsibility": "提供 element、definitionList 所定义的页面交互或文件交付。",
       "consumers": [
+        "ui/delivery.js",
         "ui/readback.js"
       ]
     },
@@ -301,6 +366,7 @@
       "responsibility": "提供 openImage、paint、saveImage 所定义的页面交互或文件交付。",
       "consumers": [
         "main.js",
+        "ui/delivery.js",
         "ui/panels.js"
       ]
     },
@@ -332,7 +398,18 @@
       "responsibility": "提供 save、saveJson 所定义的页面交互或文件交付。",
       "consumers": [
         "ui/raster-io.js",
-        "ui/report-file.js"
+        "ui/report-file.js",
+        "main.js"
+      ]
+    },
+    {
+      "id": "ui-workorder-form",
+      "paths": [
+        "ui/workorder-form.js"
+      ],
+      "responsibility": "提供 readWorkorder 所定义的页面交互或文件交付。",
+      "consumers": [
+        "main.js"
       ]
     }
   ],
@@ -516,6 +593,59 @@
       "success": "孔洞留空且相邻实心部分进入材质。",
       "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
       "verification": "npm run check -- holes"
+    },
+    {
+      "id": "deliver",
+      "name": "十六位交件交付",
+      "entry": "main.js",
+      "module_ids": [
+        "workorder",
+        "quantize",
+        "compare",
+        "physical",
+        "deliver"
+      ],
+      "steps": [
+        "按工单代表高与容差选公用码表，把高场量化成每格整数码，孔及图外为零且孔底不占实料码数。",
+        "先取码数最少，再取最大实料角差最小，再取绝对高差之和最小。"
+      ],
+      "success": "先取码数最少，再取最大实料角差最小，再取绝对高差之和最小。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- deliver"
+    },
+    {
+      "id": "reopen",
+      "name": "交件重开对照",
+      "entry": "main.js",
+      "module_ids": [
+        "deliver",
+        "compare",
+        "physical",
+        "ui-delivery"
+      ],
+      "steps": [
+        "交件只含整数码、覆盖、横纵毫米格距与公用码表，重开后独立解码。",
+        "按旧相邻点约定用物理格距重算法线，对照原面与解码面并定位角差来源。"
+      ],
+      "success": "按旧相邻点约定用物理格距重算法线，对照原面与解码面并定位角差来源。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- reopen"
+    },
+    {
+      "id": "mismatch",
+      "name": "失配保留校样",
+      "entry": "main.js",
+      "module_ids": [
+        "workorder",
+        "quantize"
+      ],
+      "steps": [
+        "码额不足或无可行码表时不生成交件。",
+        "保留原高精度校样并报告失配。"
+      ],
+      "success": "保留原高精度校样并报告失配。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- mismatch"
     }
   ],
   "complexity": {
@@ -529,7 +659,10 @@
       "全透明输入",
       "全实心边界",
       "贴图数据核对",
-      "内部空洞"
+      "内部空洞",
+      "十六位交件交付",
+      "交件重开对照",
+      "失配保留校样"
     ]
   }
 }

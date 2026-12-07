@@ -47,6 +47,18 @@
     {
       "workflow_id": "holes",
       "command": "npm run check -- holes"
+    },
+    {
+      "workflow_id": "deliver",
+      "command": "npm run check -- deliver"
+    },
+    {
+      "workflow_id": "reopen",
+      "command": "npm run check -- reopen"
+    },
+    {
+      "workflow_id": "mismatch",
+      "command": "npm run check -- mismatch"
     }
   ]
 }
