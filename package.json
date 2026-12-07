@@ -9,6 +9,6 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "check": "node tools/workflow.js"
+    "check": "node tools/workflow.js && node tools/ink-workflow.js"
   }
 }
