@@ -334,6 +334,51 @@
         "ui/raster-io.js",
         "ui/report-file.js"
       ]
+    },
+    {
+      "id": "hoop-grid",
+      "paths": [
+        "domain/hoop-grid.js"
+      ],
+      "responsibility": "提供共同刻度网格、底圆弧长、过零环绕计数、压带弧区间切段与安装角/方向映射。",
+      "consumers": [
+        "hoop",
+        "circumference",
+        "tools/workflow.js",
+        "tools/hoop.js"
+      ]
+    },
+    {
+      "id": "circumference",
+      "paths": [
+        "domain/circumference.js"
+      ],
+      "responsibility": "确定性生成周向周期无缝的圆周浮雕长条源图像，供既有烘焙流水线取实收曲面。",
+      "consumers": [
+        "hoop"
+      ]
+    },
+    {
+      "id": "hoop",
+      "paths": [
+        "domain/hoop.js"
+      ],
+      "responsibility": "工单校验、压边覆盖采样与限高、逐行双区选边的精确分层DP、独立验收裁决、接头读数/照明证据与切边/SVG/报告渲染。",
+      "consumers": [
+        "ui-hoop-panel",
+        "tools/hoop.js",
+        "tools/workflow.js"
+      ]
+    },
+    {
+      "id": "ui-hoop-panel",
+      "paths": [
+        "ui/hoop-panel.js"
+      ],
+      "responsibility": "在浏览器内运行套箍切分求解与验收，绘制切边/片图/网格并下载plan与报告。",
+      "consumers": [
+        "main"
+      ]
     }
   ],
   "workflows": [
@@ -516,6 +561,29 @@
       "success": "孔洞留空且相邻实心部分进入材质。",
       "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
       "verification": "npm run check -- holes"
+    },
+    {
+      "id": "hoop",
+      "name": "圆周浮雕两片套箍切分",
+      "entry": "tools/hoop.js",
+      "module_ids": [
+        "hoop",
+        "hoop-grid",
+        "circumference",
+        "baking",
+        "probe",
+        "preview",
+        "report"
+      ],
+      "steps": [
+        "按底圆弧长与轴向格距建立共同刻度网格，保留阈值、坡形与安装角，走同一烘焙得到实收曲面。",
+        "每行在两个互不交叠的接头刻度区各选一条格边，剔除逐行禁位与压带超限高候选。",
+        "分层 DP 在两片真实弧宽上下限与邻行最大错格约束下最小化全套压边覆盖量（实际弧长乘行距，重复受压重复计）。",
+        "独立验收过零片环绕弧宽、装回无缺格/重格/错位，并读取接头两侧读数、法线与照明；输出两片切边图与报告。"
+      ],
+      "success": "npm run hoop 与 npm run check -- hoop 均裁决接收，默认实例最优成本 1245.351936 mm²，全部约束与装回审计通过。",
+      "failure": "切边越区/触禁、弧宽越限（含过零片误算）、错格超限、压带超工单限高、成本非最优或装回出现缺格/重格/错位。",
+      "verification": "npm run check -- hoop"
     }
   ],
   "complexity": {

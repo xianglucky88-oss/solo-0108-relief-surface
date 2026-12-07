@@ -7,6 +7,7 @@ import {saveReport} from './ui/report-file.js';
 import {openImage,saveImage} from './ui/raster-io.js';
 import {pixel} from './ui/pointer.js';
 import {handle,show} from './ui/notice.js';
+import {initHoopPanel} from './ui/hoop-panel.js';
 const $=id=>document.getElementById(id), form=$('profile'), notice=$('notice'), lit=$('light');
 let image=demo(), result;
 function light(){updateLight(lit,result,Number($('azimuth').value),Number($('elevation').value));}
@@ -18,3 +19,4 @@ $('sample').onclick=handle(notice,()=>apply(demo()));$('azimuth').oninput=$('ele
 lit.onclick=e=>showProbe($('probe'),result,...pixel(e,lit));
 $('save-height').onclick=()=>saveImage($('depth'),'起棱工坊-高度.png');$('save-normal').onclick=()=>saveImage($('normal'),'起棱工坊-法线.png');$('save-report').onclick=()=>saveReport(result);
 apply(image);
+initHoopPanel();
