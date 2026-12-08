@@ -14,6 +14,12 @@ export async function openImage(file, limitWidth, limitHeight) {
     return {width: bitmap.width, height: bitmap.height, data: context.getImageData(0, 0, bitmap.width, bitmap.height).data};
   } finally { bitmap.close(); }
 }
+// Read several transparent sheets for the stacked badge, in work-order order.
+export async function readMany(files, limitWidth, limitHeight) {
+  if (!files || files.length === 0) throw new Error('请选择至少一张徽章稿。');
+  if (files.length > 8) throw new Error('徽章稿最多八层。');
+  return Promise.all([...files].map(file => openImage(file, limitWidth, limitHeight)));
+}
 export function paint(canvas, image) {
   if (canvas.width !== image.width) canvas.width = image.width;
   if (canvas.height !== image.height) canvas.height = image.height;

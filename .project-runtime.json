@@ -47,6 +47,34 @@
     {
       "workflow_id": "holes",
       "command": "npm run check -- holes"
+    },
+    {
+      "workflow_id": "stack",
+      "command": "npm run check -- grid"
+    },
+    {
+      "workflow_id": "base",
+      "command": "npm run check -- cheapest"
+    },
+    {
+      "workflow_id": "contact",
+      "command": "npm run check -- contact"
+    },
+    {
+      "workflow_id": "stack-normal",
+      "command": "npm run check -- slope"
+    },
+    {
+      "workflow_id": "wall",
+      "command": "npm run check -- wall"
+    },
+    {
+      "workflow_id": "section",
+      "command": "npm run check -- cut"
+    },
+    {
+      "workflow_id": "retain",
+      "command": "npm run check -- retain"
     }
   ]
 }

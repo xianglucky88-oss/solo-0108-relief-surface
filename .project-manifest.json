@@ -179,9 +179,11 @@
       ],
       "responsibility": "提供 rgba、gray 所定义的领域计算或数据。",
       "consumers": [
+        "domain/badge.js",
         "domain/baking.js",
         "domain/demo.js",
-        "domain/preview.js"
+        "domain/preview.js",
+        "domain/sample.js"
       ]
     },
     {
@@ -333,6 +335,113 @@
       "consumers": [
         "ui/raster-io.js",
         "ui/report-file.js"
+      ]
+    },
+    {
+      "id": "badge",
+      "paths": [
+        "domain/badge.js"
+      ],
+      "responsibility": "提供 compose、inspect、section、shade 所定义的成品叠合与重开检查。",
+      "consumers": [
+        "main.js",
+        "ui/badge-file.js",
+        "ui/badge-panels.js",
+        "tools/badge-checks.js"
+      ]
+    },
+    {
+      "id": "badge-report",
+      "paths": [
+        "domain/badge-report.js"
+      ],
+      "responsibility": "提供 badgeReport、profileReport 所定义的成品与剖面记录。",
+      "consumers": [
+        "ui/badge-file.js"
+      ]
+    },
+    {
+      "id": "layers",
+      "paths": [
+        "domain/layers.js"
+      ],
+      "responsibility": "提供 layerOf、surfacesOf、topsOf 所定义的图层与实收表面。",
+      "consumers": [
+        "domain/badge.js",
+        "domain/thickness.js"
+      ]
+    },
+    {
+      "id": "sample",
+      "paths": [
+        "domain/sample.js"
+      ],
+      "responsibility": "提供 badge 所定义的示例徽章稿与工单。",
+      "consumers": [
+        "main.js",
+        "tools/badge-checks.js"
+      ]
+    },
+    {
+      "id": "thickness",
+      "paths": [
+        "domain/thickness.js"
+      ],
+      "responsibility": "提供 choose、evaluate、admissible 所定义的底厚组合选择。",
+      "consumers": [
+        "domain/badge.js"
+      ]
+    },
+    {
+      "id": "tilt",
+      "paths": [
+        "domain/tilt.js"
+      ],
+      "responsibility": "提供 slopeOf、normalsOf 所定义的分层坡度法线。",
+      "consumers": [
+        "domain/badge.js"
+      ]
+    },
+    {
+      "id": "walls",
+      "paths": [
+        "domain/walls.js"
+      ],
+      "responsibility": "提供 wallsOf、applyWalls 所定义的竖壁检测与受光。",
+      "consumers": [
+        "domain/badge.js"
+      ]
+    },
+    {
+      "id": "workorder",
+      "paths": [
+        "domain/workorder.js"
+      ],
+      "responsibility": "提供 workorder、sectionLight 所定义的工单解析与剖线侧光。",
+      "consumers": [
+        "domain/badge.js",
+        "main.js",
+        "domain/badge-report.js"
+      ]
+    },
+    {
+      "id": "ui-badge-panels",
+      "paths": [
+        "ui/badge-panels.js"
+      ],
+      "responsibility": "提供 showLayers、showBadge、drawSection 所定义的叠合读数与剖面绘制。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "ui-badge-file",
+      "paths": [
+        "ui/badge-file.js"
+      ],
+      "responsibility": "提供 saveBadgeReport、saveSection 所定义的成品下载。",
+      "consumers": [
+        "main.js"
       ]
     }
   ],
@@ -516,6 +625,120 @@
       "success": "孔洞留空且相邻实心部分进入材质。",
       "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
       "verification": "npm run check -- holes"
+    },
+    {
+      "id": "stack",
+      "name": "共网格叠合",
+      "entry": "main.js",
+      "module_ids": [
+        "badge",
+        "workorder",
+        "layers"
+      ],
+      "steps": [
+        "按工单顺序把各层徽章稿放到同一网格，尺寸不一致即拒绝。",
+        "叠合后每格取实收表面的最高者。"
+      ],
+      "success": "各层同一网格且最高实收表面成为顶面。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- grid"
+    },
+    {
+      "id": "base",
+      "name": "底厚组合",
+      "entry": "main.js",
+      "module_ids": [
+        "badge",
+        "thickness"
+      ],
+      "steps": [
+        "为每层挑选工单许可的底厚档，底厚只加到实料。",
+        "同高各层均须合规，取总底厚最小的可交组合。"
+      ],
+      "success": "得到合格且总底厚最小的组合。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- cheapest"
+    },
+    {
+      "id": "contact",
+      "name": "接触面积",
+      "entry": "main.js",
+      "module_ids": [
+        "thickness",
+        "layers"
+      ],
+      "steps": [
+        "只计两层实料齐全且高差合限的面积，并核对面积下限。",
+        "高差超限的格子不计接触。"
+      ],
+      "success": "接触面积达到下限且高差合限。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- contact"
+    },
+    {
+      "id": "stack-normal",
+      "name": "分层坡度法线",
+      "entry": "main.js",
+      "module_ids": [
+        "tilt",
+        "badge"
+      ],
+      "steps": [
+        "各层坡度仅用自身连续露顶邻格，单侧有证照算，孤顶为平。",
+        "逐层检查平齐顶面的法线。"
+      ],
+      "success": "坡度法线合规且平顶为竖直向上。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- slope"
+    },
+    {
+      "id": "wall",
+      "name": "竖壁受光",
+      "entry": "main.js",
+      "module_ids": [
+        "walls",
+        "badge"
+      ],
+      "steps": [
+        "无共同露顶层且有实高差的共边呈真实竖壁，并按实际方向受光。",
+        "竖壁归较高侧全部露顶层。"
+      ],
+      "success": "竖壁法线无向上分量并朝向较低侧。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- wall"
+    },
+    {
+      "id": "section",
+      "name": "剖线侧光重开",
+      "entry": "main.js",
+      "module_ids": [
+        "badge",
+        "workorder",
+        "badge-report"
+      ],
+      "steps": [
+        "重开成品按工单剖线调侧光，剖面用实收表面。",
+        "无合格厚度组合时保留上件。"
+      ],
+      "success": "剖线与侧光随工单变化，剖面只含实收表面。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- cut"
+    },
+    {
+      "id": "retain",
+      "name": "上件保留",
+      "entry": "main.js",
+      "module_ids": [
+        "badge",
+        "thickness"
+      ],
+      "steps": [
+        "没有合格底厚组合时不生成新成品。",
+        "保留上件成品并提示原因。"
+      ],
+      "success": "无合格组合时保留上件。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- retain"
     }
   ],
   "complexity": {
@@ -529,7 +752,13 @@
       "全透明输入",
       "全实心边界",
       "贴图数据核对",
-      "内部空洞"
+      "内部空洞",
+      "共网格叠合",
+      "底厚组合选择",
+      "接触面积判定",
+      "分层坡度法线",
+      "竖壁受光",
+      "剖线侧光重开"
     ]
   }
 }

@@ -5,6 +5,7 @@ import {rgba} from '../domain/raster.js';
 import {preview} from '../domain/preview.js';
 import {probe} from '../domain/probe.js';
 import {report} from '../domain/report.js';
+import {badgeChecks} from './badge-checks.js';
 const settings={threshold:128,width:4,depth:3,shape:'soft'};
 const square=(solid=true)=>{const image=rgba(11,11);if(solid)for(let y=2;y<9;y++)for(let x=2;x<9;x++)image.data[(y*11+x)*4+3]=255;return image;};
 const base=bake(square(),settings);
@@ -21,9 +22,10 @@ const checks={
   holes(){const image=demo(), result=bake(image,settings);assert.equal(probe(result,100,100).inside,false);assert.equal(probe(result,100,60).inside,true);assert.ok(report(result).coverage>1000);},
 };
 
-const ids=process.argv.length>2?process.argv.slice(2):Object.keys(checks);
+const all={...checks,...badgeChecks};
+const ids=process.argv.length>2?process.argv.slice(2):Object.keys(all);
 for(const id of ids){
-  if(!Object.hasOwn(checks,id))throw new Error(`未知流程：${id}`);
-  checks[id]();
+  if(!Object.hasOwn(all,id))throw new Error(`未知流程：${id}`);
+  await all[id]();
   console.log(`通过 ${id}`);
 }
