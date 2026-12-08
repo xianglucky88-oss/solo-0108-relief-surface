@@ -9,6 +9,9 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "check": "node tools/workflow.js"
+    "check": "node tools/workflow.js",
+    "mill:demo": "node milling/make-demo.mjs && node milling/src/cli.js all --wo milling/workorder.demo.json --out milling/out",
+    "mill:check": "node milling/check.js",
+    "mill": "node milling/src/cli.js all"
   }
 }
